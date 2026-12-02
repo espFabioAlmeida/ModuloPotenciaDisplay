@@ -47,21 +47,16 @@ void enviaPacoteModuloPotencia() {
 
     if(valorModuloPotencia <= VALOR_MINIMO_LIGADO) {
         printf("$,");
-        printf("090");
-        printf(",0,");
-        printf("1,");
-        printf("00");
-        printf("00");
-        printf("0");
+        printf("999");
+        printf(",0");
         printf(",\r");  
-        printf("\n"); 
+        printf("\n");  
         return;
     }
 
     printf("$,");
-    printf("090");
-    printf(",1,");
-    printf("1,");
+    printf("999");
+    printf(",");
     printf("%Lu", enviaValor[0]);
     printf("%Lu", enviaValor[1]);
     printf("%Lu", enviaValor[2]);

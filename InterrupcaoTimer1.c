@@ -8,7 +8,7 @@
 TAREFAS 1MS
 ==============================================================================*/
 void tarefas1ms() {
-
+   atualizacaoDisplay();
 }
 /*==============================================================================
 TAREFAS 10MS
@@ -21,12 +21,22 @@ TAREFAS 100MS
 ==============================================================================*/
 void tarefas100ms() {
    flagLeituraAnalogica = true;
+
+   if(flagPacoteValidoRecebido && !flagAcionaPontoDecimal) {
+      flagAcionaPontoDecimal = true;
+   }
+   else {
+      if(flagAcionaPontoDecimal) {
+         flagAcionaPontoDecimal = false;
+         flagPacoteValidoRecebido = false;
+      }
+   }
 }
 /*==============================================================================
 TAREFAS 1S
 ==============================================================================*/
 void tarefas1s() {
-
+   flagEnviaPacoteUart = true;
 }
 /*==============================================================================
 INTERRUPÇÃO TIMER1
